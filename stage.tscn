@@ -1,0 +1,105 @@
+[gd_scene load_steps=13 format=3 uid="uid://dvft8we1bojun"]
+
+[ext_resource type="PackedScene" uid="uid://c51rlllwrejm8" path="res://playerPaddle.tscn" id="1_6eo5e"]
+[ext_resource type="Script" uid="uid://o5i8knb04ddl" path="res://Stage.cs" id="1_rnkuw"]
+[ext_resource type="PackedScene" uid="uid://dhclphwmj1o2d" path="res://ball.tscn" id="2_gx6sy"]
+[ext_resource type="Script" uid="uid://ca2sflkw2oplk" path="res://PlayerScoreLabel.cs" id="4_16g40"]
+[ext_resource type="PackedScene" uid="uid://b134o2etcd7ft" path="res://opponentPaddle.tscn" id="4_gx6sy"]
+[ext_resource type="Script" uid="uid://cf1yi57o8fv82" path="res://OpponentScoreLabel.cs" id="5_vpggq"]
+[ext_resource type="Script" uid="uid://dqgawu0xewjik" path="res://CountdownLabel.cs" id="6_1edn8"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_x1kum"]
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_6eo5e"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rnkuw"]
+size = Vector3(1, 3, 68)
+
+[sub_resource type="Theme" id="Theme_rnkuw"]
+default_font_size = 22
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_gx6sy"]
+size = Vector3(39, 3, 1)
+
+[node name="Stage" type="Node3D"]
+script = ExtResource("1_rnkuw")
+BallScene = ExtResource("2_gx6sy")
+
+[node name="Floor" type="MeshInstance3D" parent="."]
+transform = Transform3D(20.8516, 0, 0, 0, 1.306, 0, 0, 0, 35.21322, 0, -1, 0)
+material_override = SubResource("StandardMaterial3D_x1kum")
+mesh = SubResource("PlaneMesh_6eo5e")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(-4.371139e-08, -1, -4.371139e-08, 0, -4.371139e-08, 1, -1, 4.371139e-08, 1.9106855e-15, 0, 65.71913, 0)
+projection = 1
+size = 37.002
+
+[node name="playerPaddle" parent="." groups=["paddles"] instance=ExtResource("1_6eo5e")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 26.20067)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 14.958641, 0)
+light_energy = 5.0
+
+[node name="BounceWalls" type="StaticBody3D" parent="."]
+
+[node name="TopWall" type="CollisionShape3D" parent="BounceWalls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.94289, 0, 0)
+shape = SubResource("BoxShape3D_rnkuw")
+
+[node name="BottomWall" type="CollisionShape3D" parent="BounceWalls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.937529, 0, 0)
+shape = SubResource("BoxShape3D_rnkuw")
+
+[node name="UserInterface" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+theme = SubResource("Theme_rnkuw")
+
+[node name="PlayerScoreLabel" type="Label" parent="UserInterface"]
+layout_mode = 0
+offset_left = 34.0
+offset_top = 33.0
+offset_right = 74.0
+offset_bottom = 56.0
+text = "0"
+script = ExtResource("4_16g40")
+
+[node name="OpponentScoreLabel" type="Label" parent="UserInterface"]
+layout_mode = 0
+offset_left = 1084.0
+offset_top = 40.0
+offset_right = 1124.0
+offset_bottom = 71.0
+text = "0"
+script = ExtResource("5_vpggq")
+
+[node name="CountdownLabel" type="Label" parent="UserInterface"]
+layout_mode = 0
+offset_left = 528.0
+offset_top = 78.0
+offset_right = 568.0
+offset_bottom = 109.0
+horizontal_alignment = 1
+script = ExtResource("6_1edn8")
+
+[node name="opponentPaddle" parent="." groups=["paddles"] instance=ExtResource("4_gx6sy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -26)
+
+[node name="ScoreWalls" type="StaticBody3D" parent="." groups=["scoreWalls"]]
+
+[node name="LeftWall" type="CollisionShape3D" parent="ScoreWalls" groups=["scoreWalls"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 33.38736)
+shape = SubResource("BoxShape3D_gx6sy")
+
+[node name="RightWall" type="CollisionShape3D" parent="ScoreWalls" groups=["scoreWalls"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -33.388885)
+shape = SubResource("BoxShape3D_gx6sy")
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 3.0
+one_shot = true

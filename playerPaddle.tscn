@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=3 uid="uid://c51rlllwrejm8"]
+
+[ext_resource type="Script" uid="uid://bk3g1c01goi4i" path="res://PlayerPaddle.cs" id="1_7xnnf"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_ff351"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7xnnf"]
+size = Vector3(4, 1.255, 1.255)
+
+[node name="playerPaddle" type="CharacterBody3D"]
+motion_mode = 1
+script = ExtResource("1_7xnnf")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(4, 0, 0, 0, 1.255, 0, 0, 0, 1.255, 0, 0, 0)
+mesh = SubResource("BoxMesh_ff351")
+skeleton = NodePath("")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_7xnnf")
